@@ -164,3 +164,18 @@ _To do: nightly scheduled workflow running FlakeHunter on its own repo and the d
 - [x] Test-first implementation (failing tests shown before code)
 - [ ] Skills (.agents/skills/*/SKILL.md)
 - [ ] Scheduled tasks / GitHub Actions automation
+### 2027-01-01 · #3 evidence reconciliation
+
+[Problem research and comparison](docs/PLAN.md#1-problem-and-evidence) ·
+[Decisions](docs/decisions.md) · [Issue criteria](docs/issues.md) ·
+[Day-one environment record](screenshots/07-docker-wsl-check.png) ·
+[History PR](https://github.com/gupta-ritik/FlaskHunter/pull/18) ·
+[Replay PR](https://github.com/gupta-ritik/FlaskHunter/pull/19).
+
+Maintainer adoption is an assumption. Two interviews and an anonymized
+production incident are missing. Captured demo XML is synthetic.
+On January 1, Docker reported Linux and
+`docker run --rm --network=none alpine:3.22 ip route` exited 0 with empty
+stdout. This checks the route table only. The earlier WSL record uses Alpine
+and lists no WSL distribution inventory here. See the screenshot above.
+

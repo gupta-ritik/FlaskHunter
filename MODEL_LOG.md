@@ -15,3 +15,6 @@ trust boundaries, or after a failed attempt (see docs/PLAN.md §9).
 | 2026-11-24 | Build | W1-2 history ingestion + candidate detection (#4) | GPT-6.2 Sol | Medium | Cross-file parsing + detection logic, test-first | Tests failed first (missing module), then 8 passed; ruff + mypy clean |
 | 2026-11-24 | Test | Remove locked sandbox temp folders | GPT-6.2 Sol | Light | Narrow cleanup task, no design | Folders removed; prevented with `testpaths` + AGENTS.md rule |
 | 2026-11-24 | Build | W1-3 rules-only replay and report (#5) | GPT-6 (Codex) | Unavailable | Match the captured signature across paired subprocess runs and preserve replay evidence | Tests failed before implementation. Ruff and mypy passed, and pytest reported 16 passes. See [W1-3 evidence](EVIDENCE.md#3-build). |
+
+2027-01-01 | #3 evidence reconciliation | Codex, model ID and actual effort unavailable | Recommended Light for checking references. No observed setting change. Docker route check exited 0. See [audit](EVIDENCE.md#2027-01-01--3-evidence-reconciliation).
+
