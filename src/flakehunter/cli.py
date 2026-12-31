@@ -180,3 +180,11 @@ def verify(reject: bool = False) -> None:
     typer.echo(report)
     if not json.loads(report.read_text(encoding="utf-8"))["passed"]:
         raise typer.Exit(1)
+
+
+@app.command()
+def propose(report: Path, publish: bool = False) -> None:
+    """Prepare a draft from a local gate receipt."""
+    from flakehunter.publish import propose as prepare
+
+    typer.echo(prepare(report, publish))
