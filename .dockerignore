@@ -1,0 +1,9 @@
+*
+!README.md
+!pyproject.toml
+!LICENSE
+!src/flakehunter/*.py
+!demo_repo/tests/test_order.py
+!demo_repo/demo_state/__init__.py
+!tests/fixtures/slice/history/**
+!demo_repo/pytest.ini
