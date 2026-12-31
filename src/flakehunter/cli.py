@@ -169,3 +169,14 @@ def compare(predictions: Path, first: str, second: str) -> None:
             typer.echo(path)
     except (OSError, RuntimeError, ValueError) as error:
         raise typer.BadParameter(str(error)) from error
+
+
+@app.command()
+def verify(reject: bool = False) -> None:
+    """Verify the bundled fix or exercise the unchanged negative control."""
+    from flakehunter.gate import verify as run_gate
+
+    report = run_gate(Path.cwd(), reject)
+    typer.echo(report)
+    if not json.loads(report.read_text(encoding="utf-8"))["passed"]:
+        raise typer.Exit(1)

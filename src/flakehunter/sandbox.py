@@ -12,11 +12,8 @@ ARMS = {
 }
 
 
-def run_probe(arm: str) -> int:
-    if arm not in ARMS:
-        raise ValueError("Unknown probe")
-    name = "fh-" + uuid4().hex
-    argv = [
+def docker_args(name: str) -> list[str]:
+    return  [
         "docker",
         "run",
         "--name",
@@ -33,9 +30,14 @@ def run_probe(arm: str) -> int:
         "--pids-limit=64",
         "--memory=256m",
         "--cpus=1",
-        "flakehunter-replay:local",
-        *ARMS[arm],
     ]
+
+
+def run_probe(arm: str) -> int:
+    if arm not in ARMS:
+        raise ValueError("Unknown probe")
+    name = "fh-" + uuid4().hex
+    argv = [*docker_args(name), "flakehunter-replay:local", *ARMS[arm]]
     try:
         result = subprocess.run(argv, timeout=30, check=False, capture_output=True)
         if result.returncode:
