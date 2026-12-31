@@ -29,3 +29,4 @@ trial.
 Two matching trigger failures paired with clean controls confirm order
 dependence at 0.80 confidence. A single matched pair scores 0.50 and leaves
 the cause unknown.
+2027-01-01 - #9 - add offline paired benchmark and independent scoring. Run flakehunter benchmark then flakehunter score FILE from the checkout. Controlled synthetic cases only. Timing is simulated and network uses mocks. Checks: Ruff clean, mypy 13 files clean, 19 tests passed. See branch feat/corpus.

@@ -121,3 +121,21 @@ def investigate(
     report_path = reports / f"investigation-{uuid4().hex}.json"
     report_path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     typer.echo(f"Report: {report_path}")
+
+
+@app.command()
+def benchmark(docker: bool = False) -> None:
+    """Run the synthetic corpus from the project root."""
+    from flakehunter.benchmark import benchmark as run_benchmark
+
+    typer.echo(run_benchmark(Path.cwd(), docker))
+
+
+@app.command()
+def score(predictions: Path) -> None:
+    """Score a saved benchmark against the separate answer file."""
+    from flakehunter.benchmark import score as evaluate
+
+    typer.echo(
+        json.dumps(evaluate(predictions, Path("benchmark/labels.json")), indent=2)
+    )
