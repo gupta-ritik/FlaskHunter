@@ -1,0 +1,11 @@
+{
+  "pr": {
+    "title": "test: fix shared state in demo",
+    "body": "Draft fix for `tests/test_order.py::test_starts_clean` at 68e3705308b92a51315869af22d174ce135f938e. Two matching base failures and two clean controls. Candidate passes: 50/50. Suite: pass. Recheck with `flakehunter verify`. Owner @gupta-ritik. Review by 2027-01-14.",
+    "head": "flakehunter/68e3705308b92a51-order",
+    "base": "main",
+    "draft": true
+  },
+  "path": "demo_repo/tests/test_order.py",
+  "content": "from demo_state import DEFAULT_OPTIONS, options_for\n\n\ndef test_changes_state() -> None:\n    previous = DEFAULT_OPTIONS.copy()\n    try:\n        DEFAULT_OPTIONS[\"format\"] = \"json\"\n        assert options_for(\"json\")[\"format\"] == \"json\"\n    finally:\n        DEFAULT_OPTIONS.clear()\n        DEFAULT_OPTIONS.update(previous)\n\n\ndef test_starts_clean() -> None:\n    assert not DEFAULT_OPTIONS, \"shared state was changed\"\n\n\ndef test_explicit_format() -> None:\n    assert options_for(\"text\")[\"format\"] == \"text\"\n"
+}

@@ -64,13 +64,33 @@ def test_deduplicate_and_fail_on_no_access(
     def fake(endpoint: str) -> object:
         calls.append(endpoint)
         if endpoint.startswith("pulls?"):
-            return [{"number": 2}]
+            return [{"number": 2, "state": "open"}]
+        if endpoint.startswith("issues/2/comments?"):
+            return [{"body": "@codex review"}]
         return {"object": {"sha": "abc"}}
 
     monkeypatch.setattr(publish, "api", fake)
     assert publish.propose(path, True).exists()
-    assert len(calls) == 2
+    assert len(calls) == 3 and calls[-1].startswith("issues/2/comments?")
     monkeypatch.delenv("GH_TOKEN")
     with pytest.raises(ValueError):
         publish.propose(path, True)
-    assert len(calls) == 2
+    assert len(calls) == 3 and calls[-1].startswith("issues/2/comments?")
+
+
+def test_recover_review(monkeypatch: pytest.MonkeyPatch) -> None:
+    from flakehunter import publish
+
+    writes: list[str] = []
+    comments: list[dict[str, str]] = []
+
+    def api(endpoint: str, data: dict[str, str] | None = None) -> object:
+        if data:
+            writes.append(endpoint)
+            comments.append(data)
+        return comments
+
+    monkeypatch.setattr(publish, "api", api)
+    publish.request_review(123)
+    publish.request_review(123)
+    assert writes == ["issues/123/comments"]

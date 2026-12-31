@@ -1,0 +1,11 @@
+{
+  "pr": {
+    "title": "test: quarantine shared state in demo",
+    "body": "Draft quarantine for `tests/test_order.py::test_starts_clean` at 68e3705308b92a51315869af22d174ce135f938e. Two matching base failures and two clean controls. Candidate passes: 0/50. Suite: incomplete. Recheck with `flakehunter verify`. Owner @gupta-ritik. Review by 2027-01-14.",
+    "head": "flakehunter/68e3705308b92a51-order",
+    "base": "main",
+    "draft": true
+  },
+  "path": ".flakehunter/quarantine/order.json",
+  "content": "{\n  \"owner\": \"gupta-ritik\",\n  \"expires\": \"2027-01-14\",\n  \"node\": \"tests/test_order.py::test_starts_clean\",\n  \"recheck\": \"flakehunter verify\"\n}\n"
+}

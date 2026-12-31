@@ -1,0 +1,107 @@
+{
+  "base_sha": "68e3705308b92a51315869af22d174ce135f938e",
+  "image": "sha256:f3c8d2eda39ed87a577c365a0a61b395f4c6effb08833426ee32db4b54e06cc1",
+  "node": "tests/test_order.py::test_starts_clean",
+  "signature": "AssertionError: shared state was changed",
+  "matrix": [
+    "trigger",
+    "trigger",
+    "trigger",
+    "trigger",
+    "trigger",
+    "trigger",
+    "trigger",
+    "trigger",
+    "trigger",
+    "trigger",
+    "trigger",
+    "trigger",
+    "trigger",
+    "trigger",
+    "trigger",
+    "trigger",
+    "trigger",
+    "trigger",
+    "trigger",
+    "trigger",
+    "trigger",
+    "trigger",
+    "trigger",
+    "trigger",
+    "trigger",
+    "trigger",
+    "trigger",
+    "trigger",
+    "trigger",
+    "trigger",
+    "trigger",
+    "trigger",
+    "trigger",
+    "trigger",
+    "trigger",
+    "control",
+    "control",
+    "control",
+    "control",
+    "control",
+    "control",
+    "control",
+    "control",
+    "control",
+    "control",
+    "control",
+    "control",
+    "control",
+    "control",
+    "control"
+  ],
+  "records": [
+    {
+      "arm": "trigger",
+      "nodes": [
+        "tests/test_order.py::test_changes_state",
+        "tests/test_order.py::test_starts_clean"
+      ],
+      "outcome": "match",
+      "elapsed_s": 1.452999999979511
+    },
+    {
+      "arm": "control",
+      "nodes": [
+        "tests/test_order.py::test_starts_clean"
+      ],
+      "outcome": "pass",
+      "elapsed_s": 1.5630000000819564
+    },
+    {
+      "arm": "trigger",
+      "nodes": [
+        "tests/test_order.py::test_changes_state",
+        "tests/test_order.py::test_starts_clean"
+      ],
+      "outcome": "match",
+      "elapsed_s": 1.0619999999180436
+    },
+    {
+      "arm": "control",
+      "nodes": [
+        "tests/test_order.py::test_starts_clean"
+      ],
+      "outcome": "pass",
+      "elapsed_s": 1.0
+    },
+    {
+      "arm": "trigger",
+      "nodes": [
+        "tests/test_order.py::test_changes_state",
+        "tests/test_order.py::test_starts_clean"
+      ],
+      "outcome": "match",
+      "elapsed_s": 1.077999999979511
+    }
+  ],
+  "base_digest": "451eef082959f9e111cef99ceece4b62327965bf34cdaea2022afd1f997b6858",
+  "candidate_digest": "6d0e9042a2bfb990e192ee4d2e0aedc843543dd2f9dd94167ae944f90976a1d1",
+  "passed": false,
+  "elapsed_s": 7.016000000061467
+}
