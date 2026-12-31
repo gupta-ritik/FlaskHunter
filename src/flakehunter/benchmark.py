@@ -95,9 +95,14 @@ def benchmark(root: Path, docker: bool) -> Path:
 def score(path: Path, labels: Path) -> dict[str, int]:
     expected = json.loads(labels.read_text(encoding="utf-8"))
     cases = json.loads(path.read_text(encoding="utf-8"))["cases"]
-    if len(expected) != 20 or [row["case"] for row in cases] != list(range(20)):
-        raise ValueError("Expected exactly 20 ordered cases")
-    pairs = [(row["cause"], label) for row, label in zip(cases, expected)]
+    indexed = {row["case"]: row["cause"] for row in cases}
+    if (
+        len(expected) != 20
+        or len(indexed) != len(cases)
+        or not indexed.keys() <= set(range(20))
+    ):
+        raise ValueError("Expected unique case IDs from 0 to 19")
+    pairs = [(indexed.get(i, "unknown"), label) for i, label in enumerate(expected)]
     return {
         "correct_flakes": sum(
             actual == label for actual, label in pairs if label != "stable"
