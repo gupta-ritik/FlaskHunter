@@ -157,3 +157,15 @@ def diagnose() -> None:
     from flakehunter.graph import investigate
 
     typer.echo(json.dumps(investigate(), indent=2))
+
+
+@app.command()
+def compare(predictions: Path, first: str, second: str) -> None:
+    """Rank synthetic evidence with two locally installed Ollama models."""
+    from flakehunter.ollama import compare as compare_models
+
+    try:
+        for path in compare_models(predictions, [first, second]):
+            typer.echo(path)
+    except (OSError, RuntimeError, ValueError) as error:
+        raise typer.BadParameter(str(error)) from error
