@@ -179,3 +179,4 @@ On January 1, Docker reported Linux and
 stdout. This checks the route table only. The earlier WSL record uses Alpine
 and lists no WSL distribution inventory here. See the screenshot above.
 
+2027-01-01 · #9 · add offline paired benchmark and independent scoring. Run flakehunter benchmark then flakehunter score FILE from the checkout. Controlled synthetic cases only. Timing is simulated and network uses mocks. Checks: Ruff clean, mypy 13 files clean, 19 tests passed. See branch feat/corpus.

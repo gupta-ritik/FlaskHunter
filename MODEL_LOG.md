@@ -18,3 +18,4 @@ trust boundaries, or after a failed attempt (see docs/PLAN.md ยง9).
 
 2027-01-01 | #3 evidence reconciliation | Codex, model ID and actual effort unavailable | Recommended Light for checking references. No observed setting change. Docker route check exited 0. See [audit](EVIDENCE.md#2027-01-01--3-evidence-reconciliation).
 
+2027-01-01 ท #9 ท add offline paired benchmark and independent scoring. Run flakehunter benchmark then flakehunter score FILE from the checkout. Controlled synthetic cases only. Timing is simulated and network uses mocks. Checks: Ruff clean, mypy 13 files clean, 19 tests passed. See branch feat/corpus. Codex model and actual effort unavailable. No observed change. Reason: integrated verification.
