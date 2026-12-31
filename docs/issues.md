@@ -156,3 +156,4 @@
 - [ ] Pin the sandbox image by digest and record it in verification evidence.
 - [ ] Implement the full patch-policy checker and test that it rejects weakened assertions and reduced test selection.
 2027-01-01 · #9 · add offline paired benchmark and independent scoring. Run flakehunter benchmark then flakehunter score FILE from the checkout. Controlled synthetic cases only. Timing is simulated and network uses mocks. Checks: Ruff clean, mypy 13 files clean, 19 tests passed. See branch feat/corpus.
+2027-01-01 · #6 · isolate bundled order probes in Docker. docker build -t flakehunter-replay:local sandbox then flakehunter probe isolation or control or trigger. Isolation and control passed, trigger failed with shared state was changed as expected. Only the bundled order case uses sandboxed pytest. Other families use synthetic probes. Checks: Ruff clean after SIM117 fix, mypy clean 15 files, 20 passed. See branch feat/docker-probes.
