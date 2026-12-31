@@ -36,7 +36,14 @@ def run_probe(arm: str) -> int:
         *ARMS[arm],
     ]
     try:
-        return subprocess.run(argv, timeout=30, check=False).returncode
+        result = subprocess.run(argv, timeout=30, check=False, capture_output=True)
+        if result.returncode == 1 and (
+            arm != "trigger"
+            or b"E   AssertionError: shared state was changed" not in result.stdout
+            or b"1 failed, 1 passed" not in result.stdout
+        ):
+            return 2
+        return result.returncode
     except subprocess.TimeoutExpired:
         subprocess.run(["docker", "rm", "-f", name], timeout=10, check=True)
         return 124

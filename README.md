@@ -1,33 +1,34 @@
-# FlakeHunter
-
-FlakeHunter is a Python 3.12 project for investigating flaky pytest tests from
-GitHub Actions history.
-
-In a Python 3.12 virtual environment with pip 25.1 or newer, run:
-
-```sh
-python -m pip install -e . --group dev
-flakehunter --version
-ruff check .
-mypy src tests
-pytest
-```
-
-## Run the local demo
-
-```sh
-flakehunter investigate --history tests/fixtures/slice/history --repo demo_repo
-```
-
-The demo test passes alone. Its predecessor mutates module-level options, so
-running the predecessor first reproduces the captured `AssertionError`. The CLI
-runs each condition in five fresh pytest processes and saves its report under
-`reports/` in the current directory. The report includes the working directory,
-exact replay arguments, and exit code, outcome, signature, and time for each
-trial.
-
-Two matching trigger failures paired with clean controls confirm order
-dependence at 0.80 confidence. A single matched pair scores 0.50 and leaves
-the cause unknown.
-2027-01-01 · #9 · add offline paired benchmark and independent scoring. Run flakehunter benchmark then flakehunter score FILE from the checkout. Controlled synthetic cases only. Timing is simulated and network uses mocks. Checks: Ruff clean, mypy 13 files clean, 19 tests passed. See branch feat/corpus.
-2027-01-01 · #6 · isolate bundled order probes in Docker. docker build -t flakehunter-replay:local sandbox then flakehunter probe isolation or control or trigger. Isolation and control passed, trigger failed with shared state was changed as expected. Only the bundled order case uses sandboxed pytest. Other families use synthetic probes. Checks: Ruff clean after SIM117 fix, mypy clean 15 files, 20 passed. See branch feat/docker-probes.
+# FlakeHunter
+
+FlakeHunter is a Python 3.12 project for investigating flaky pytest tests from
+GitHub Actions history.
+
+In a Python 3.12 virtual environment with pip 25.1 or newer, run:
+
+```sh
+python -m pip install -e . --group dev
+flakehunter --version
+ruff check .
+mypy src tests
+pytest
+```
+
+## Run the local demo
+
+```sh
+flakehunter investigate --history tests/fixtures/slice/history --repo demo_repo
+```
+
+The demo test passes alone. Its predecessor mutates module-level options, so
+running the predecessor first reproduces the captured `AssertionError`. The CLI
+runs each condition in five fresh pytest processes and saves its report under
+`reports/` in the current directory. The report includes the working directory,
+exact replay arguments, and exit code, outcome, signature, and time for each
+trial.
+
+Two matching trigger failures paired with clean controls confirm order
+dependence at 0.80 confidence. A single matched pair scores 0.50 and leaves
+the cause unknown.
+2027-01-01 - #9 - add offline paired benchmark and independent scoring. Run flakehunter benchmark then flakehunter score FILE from the checkout. Controlled synthetic cases only. Timing is simulated and network uses mocks. Checks: Ruff clean, mypy 13 files clean, 19 tests passed. See branch feat/corpus.
+2027-01-01 - #6 - isolate bundled order probes in Docker. docker build -t flakehunter-replay:local sandbox then flakehunter probe isolation or control or trigger. Isolation and control passed, trigger failed with shared state was changed as expected. Only the bundled order case uses sandboxed pytest. Other families use synthetic probes. Checks: Ruff clean after SIM117 fix, mypy clean 15 files, 20 passed. See branch feat/docker-probes.
+2027-01-01 - #7 - bound the paired Docker investigation with LangGraph. Run flakehunter diagnose after building the sandbox. Two trigger failures and two passing controls in 5 seconds. LangGraph provides explicit bounded routing. Fixed README encoding after an install failure. Skill instructions replayed manually. Only the bundled case is supported. Checks: Ruff clean, mypy 17 clean, pytest 22 passed. See branch feat/diagnosis.

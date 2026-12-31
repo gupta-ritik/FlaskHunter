@@ -149,3 +149,11 @@ def probe(arm: str) -> None:
     if arm not in ("control", "trigger", "isolation"):
         raise typer.BadParameter("Expected control, trigger or isolation")
     raise typer.Exit(run_probe(arm))
+
+
+@app.command()
+def diagnose() -> None:
+    """Run paired Docker replays of the order fixture."""
+    from flakehunter.graph import investigate
+
+    typer.echo(json.dumps(investigate(), indent=2))
