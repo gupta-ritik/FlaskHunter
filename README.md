@@ -41,3 +41,5 @@ Run `docker run --rm --network none --cap-drop ALL flakehunter-phase1:local`.
 Expect five trigger failures and five passing controls. The image contains
 only the captured replay fixture and CLI. The default container disappears
 after exit. Mount a writable volume at /app/reports to retain the JSON.
+
+2027-01-01 - #10 - verify cleanup with real isolated pytest trials. Build the replay image then run flakehunter verify. The demo recorded two matched failures and two controls then 35 plus 15 passes and the suite in 68.391 seconds. The unchanged candidate failed its first trigger. Initial whitespace parsing and temporary pytest discovery failures were fixed. Checks: Ruff passed, mypy 21 clean, pytest 31 passed.
