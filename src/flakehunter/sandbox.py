@@ -1,6 +1,7 @@
 """Fixed Docker probes for the bundled order fixture."""
 
 import subprocess
+import sys
 from uuid import uuid4
 
 TARGET = "test_order.py::test_starts_clean"
@@ -37,6 +38,11 @@ def run_probe(arm: str) -> int:
     ]
     try:
         result = subprocess.run(argv, timeout=30, check=False, capture_output=True)
+        if result.returncode:
+            print(
+                (result.stderr or result.stdout)[-2048:].decode(errors="replace"),
+                file=sys.stderr,
+            )
         if result.returncode == 1 and (
             arm != "trigger"
             or b"E   AssertionError: shared state was changed" not in result.stdout

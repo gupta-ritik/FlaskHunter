@@ -29,3 +29,15 @@ def test_score_counts_missed_flakes_and_stable_flags(tmp_path: Path) -> None:
         "timeouts": 0,
         "unknown_flakes": 9,
     }
+
+
+def test_missing_prediction_stays_in_denominator(tmp_path: Path) -> None:
+    import json
+
+    from flakehunter.benchmark import score
+
+    labels = tmp_path / "expected.json"
+    labels.write_text(json.dumps(["timing"] * 10 + ["stable"] * 10))
+    path = tmp_path / "out.json"
+    path.write_text('{"cases":[]}')
+    assert score(path, labels)["unknown_flakes"] == 10
