@@ -155,4 +155,4 @@
 - [ ] Move draft PR writes to a separate trusted publisher job that validates the receipt before writing.
 - [ ] Pin the sandbox image by digest and record it in verification evidence.
 - [ ] Implement the full patch-policy checker and test that it rejects weakened assertions and reduced test selection.
-2027-01-01 · #9 · add offline paired benchmark and independent scoring. Run flakehunter benchmark then flakehunter score FILE from the checkout. Controlled synthetic cases only. Timing is simulated and network uses mocks. Checks: Ruff clean, mypy 13 files clean, 19 tests passed. See branch feat/corpus.
+2027-01-01 - #9 - add offline paired benchmark and independent scoring. Run flakehunter benchmark then flakehunter score FILE from the checkout. Controlled synthetic cases only. Timing is simulated and network uses mocks. Checks: Ruff clean, mypy 13 files clean, 19 tests passed. See branch feat/corpus.
