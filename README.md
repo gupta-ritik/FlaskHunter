@@ -3,13 +3,40 @@
 ## Install from this checkout (Python 3.12)
 
 Use a fresh virtual environment. The distribution is **flakehunter-ci**.
-The PyPI project named flakehunter is an unrelated Allure utility.
+The PyPI project named flakehunter is an unrelated tool for Allure reports.
 
 ```sh
 python -m pip install . pytest
 flakehunter --version
 flakehunter investigate --history tests/fixtures/slice/history --repo demo_repo
 ```
+
+## Judge walkthrough (no GitHub login)
+
+Run `python -m flakehunter.demo` from a trusted checkout after the install
+above. Start Docker Desktop in Linux mode first. The build downloads the
+pytest image dependencies. The paired trials run offline. This command runs
+only the bundled fixture and never posts a comment or opens a PR.
+
+1. Inspect the history diagnosis. The predecessor mutates shared options.
+   The target failed five times after it and passed five times alone.
+2. Inspect the unchanged edit. Its first trigger failed after two matching
+   base failures and two passing controls. The runner stopped in 7.02 seconds
+   and proposed metadata only. Required tests remain enabled.
+3. Inspect the cleanup edit. It restores the original mapping in a finally
+   block. After the same base checks, 35 ordered trials, 15 standalone
+   controls and the three-test suite passed in 78.52 seconds.
+4. Open the [captured reports and draft previews](docs/proof). Each trial
+   includes the node list, arm, elapsed seconds and outcome. Fresh runs write
+   to reports/. Keep both files from each run together. To regenerate a
+   preview use `flakehunter propose REPORT` on its original checkout.
+
+Individual Docker paths are `flakehunter verify --reject` (expected exit 1)
+and `flakehunter verify` (expected exit 0). For a direct replay run the
+two pytest commands emitted by investigate from demo_repo. The synthetic
+fixture and template do not evaluate model-written patches. No live PRs or
+two-model pass rates are claimed. The same base and node share one delivery
+branch, so rehearse live paths on distinct reviewed bases.
 
 ## Read-only GitHub Action
 
@@ -103,3 +130,5 @@ after exit. Mount a writable volume at /app/reports to retain the JSON.
 2027-01-01 - #13 - schedule read-only benchmark with separate scoring and retained evidence. PRs and 02:15 UTC daily runs separate prediction from scoring. See Actions summary and run.json. Host predictions rescored 10 of 10 with no stable flags and 28.52 seconds maximum. Encoding corrected after a local metadata error. Scheduled comparison pending default branch installation. Checks: Ruff clean, mypy 25 clean, pytest 39 passed.
 
 2027-01-01 - #14 - build and smoke the Python distribution and read-only Action. PyPI flakehunter was occupied. Candidate flakehunter-ci returned 404. Clean Python 3.12.14 installed the local wheel and reported version 0.1.0 with five matching failures and five passing controls. Publication and published smoke pending explicit approval. Checks: Ruff clean, mypy 26 clean, pytest 40 passed.
+
+2027-01-01 - #12 - rehearse fix and quarantine drafts offline and recover missed review requests. Run python -m flakehunter.demo from the checkout with Docker. Captured both controls in docs/proof. Candidate passed all 50 plus suite. Unchanged control rejected on first trial. No live PR pair or hardware comparison yet. Checks: Ruff clean, mypy 28 clean, pytest 42 passed.

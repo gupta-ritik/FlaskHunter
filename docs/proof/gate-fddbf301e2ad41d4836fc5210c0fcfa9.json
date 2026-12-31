@@ -1,0 +1,543 @@
+{
+  "base_sha": "68e3705308b92a51315869af22d174ce135f938e",
+  "image": "sha256:f3c8d2eda39ed87a577c365a0a61b395f4c6effb08833426ee32db4b54e06cc1",
+  "node": "tests/test_order.py::test_starts_clean",
+  "signature": "AssertionError: shared state was changed",
+  "matrix": [
+    "trigger",
+    "trigger",
+    "trigger",
+    "trigger",
+    "trigger",
+    "trigger",
+    "trigger",
+    "trigger",
+    "trigger",
+    "trigger",
+    "trigger",
+    "trigger",
+    "trigger",
+    "trigger",
+    "trigger",
+    "trigger",
+    "trigger",
+    "trigger",
+    "trigger",
+    "trigger",
+    "trigger",
+    "trigger",
+    "trigger",
+    "trigger",
+    "trigger",
+    "trigger",
+    "trigger",
+    "trigger",
+    "trigger",
+    "trigger",
+    "trigger",
+    "trigger",
+    "trigger",
+    "trigger",
+    "trigger",
+    "control",
+    "control",
+    "control",
+    "control",
+    "control",
+    "control",
+    "control",
+    "control",
+    "control",
+    "control",
+    "control",
+    "control",
+    "control",
+    "control",
+    "control"
+  ],
+  "records": [
+    {
+      "arm": "trigger",
+      "nodes": [
+        "tests/test_order.py::test_changes_state",
+        "tests/test_order.py::test_starts_clean"
+      ],
+      "outcome": "match",
+      "elapsed_s": 1.1400000000139698
+    },
+    {
+      "arm": "control",
+      "nodes": [
+        "tests/test_order.py::test_starts_clean"
+      ],
+      "outcome": "pass",
+      "elapsed_s": 1.4690000000409782
+    },
+    {
+      "arm": "trigger",
+      "nodes": [
+        "tests/test_order.py::test_changes_state",
+        "tests/test_order.py::test_starts_clean"
+      ],
+      "outcome": "match",
+      "elapsed_s": 1.172000000020489
+    },
+    {
+      "arm": "control",
+      "nodes": [
+        "tests/test_order.py::test_starts_clean"
+      ],
+      "outcome": "pass",
+      "elapsed_s": 1.077999999979511
+    },
+    {
+      "arm": "trigger",
+      "nodes": [
+        "tests/test_order.py::test_changes_state",
+        "tests/test_order.py::test_starts_clean"
+      ],
+      "outcome": "pass",
+      "elapsed_s": 1.0940000000409782
+    },
+    {
+      "arm": "trigger",
+      "nodes": [
+        "tests/test_order.py::test_changes_state",
+        "tests/test_order.py::test_starts_clean"
+      ],
+      "outcome": "pass",
+      "elapsed_s": 1.0309999999590218
+    },
+    {
+      "arm": "trigger",
+      "nodes": [
+        "tests/test_order.py::test_changes_state",
+        "tests/test_order.py::test_starts_clean"
+      ],
+      "outcome": "pass",
+      "elapsed_s": 1.687000000034459
+    },
+    {
+      "arm": "trigger",
+      "nodes": [
+        "tests/test_order.py::test_changes_state",
+        "tests/test_order.py::test_starts_clean"
+      ],
+      "outcome": "pass",
+      "elapsed_s": 1.0320000000065193
+    },
+    {
+      "arm": "trigger",
+      "nodes": [
+        "tests/test_order.py::test_changes_state",
+        "tests/test_order.py::test_starts_clean"
+      ],
+      "outcome": "pass",
+      "elapsed_s": 0.984000000054948
+    },
+    {
+      "arm": "trigger",
+      "nodes": [
+        "tests/test_order.py::test_changes_state",
+        "tests/test_order.py::test_starts_clean"
+      ],
+      "outcome": "pass",
+      "elapsed_s": 1.0619999999180436
+    },
+    {
+      "arm": "trigger",
+      "nodes": [
+        "tests/test_order.py::test_changes_state",
+        "tests/test_order.py::test_starts_clean"
+      ],
+      "outcome": "pass",
+      "elapsed_s": 1.5630000000819564
+    },
+    {
+      "arm": "trigger",
+      "nodes": [
+        "tests/test_order.py::test_changes_state",
+        "tests/test_order.py::test_starts_clean"
+      ],
+      "outcome": "pass",
+      "elapsed_s": 1.0619999999180436
+    },
+    {
+      "arm": "trigger",
+      "nodes": [
+        "tests/test_order.py::test_changes_state",
+        "tests/test_order.py::test_starts_clean"
+      ],
+      "outcome": "pass",
+      "elapsed_s": 1.0160000000614673
+    },
+    {
+      "arm": "trigger",
+      "nodes": [
+        "tests/test_order.py::test_changes_state",
+        "tests/test_order.py::test_starts_clean"
+      ],
+      "outcome": "pass",
+      "elapsed_s": 1.2809999999590218
+    },
+    {
+      "arm": "trigger",
+      "nodes": [
+        "tests/test_order.py::test_changes_state",
+        "tests/test_order.py::test_starts_clean"
+      ],
+      "outcome": "pass",
+      "elapsed_s": 1.1410000000614673
+    },
+    {
+      "arm": "trigger",
+      "nodes": [
+        "tests/test_order.py::test_changes_state",
+        "tests/test_order.py::test_starts_clean"
+      ],
+      "outcome": "pass",
+      "elapsed_s": 1.375
+    },
+    {
+      "arm": "trigger",
+      "nodes": [
+        "tests/test_order.py::test_changes_state",
+        "tests/test_order.py::test_starts_clean"
+      ],
+      "outcome": "pass",
+      "elapsed_s": 2.1089999999385327
+    },
+    {
+      "arm": "trigger",
+      "nodes": [
+        "tests/test_order.py::test_changes_state",
+        "tests/test_order.py::test_starts_clean"
+      ],
+      "outcome": "pass",
+      "elapsed_s": 2.187999999965541
+    },
+    {
+      "arm": "trigger",
+      "nodes": [
+        "tests/test_order.py::test_changes_state",
+        "tests/test_order.py::test_starts_clean"
+      ],
+      "outcome": "pass",
+      "elapsed_s": 1.5940000000409782
+    },
+    {
+      "arm": "trigger",
+      "nodes": [
+        "tests/test_order.py::test_changes_state",
+        "tests/test_order.py::test_starts_clean"
+      ],
+      "outcome": "pass",
+      "elapsed_s": 1.937000000034459
+    },
+    {
+      "arm": "trigger",
+      "nodes": [
+        "tests/test_order.py::test_changes_state",
+        "tests/test_order.py::test_starts_clean"
+      ],
+      "outcome": "pass",
+      "elapsed_s": 1.75
+    },
+    {
+      "arm": "trigger",
+      "nodes": [
+        "tests/test_order.py::test_changes_state",
+        "tests/test_order.py::test_starts_clean"
+      ],
+      "outcome": "pass",
+      "elapsed_s": 1.375
+    },
+    {
+      "arm": "trigger",
+      "nodes": [
+        "tests/test_order.py::test_changes_state",
+        "tests/test_order.py::test_starts_clean"
+      ],
+      "outcome": "pass",
+      "elapsed_s": 1.5
+    },
+    {
+      "arm": "trigger",
+      "nodes": [
+        "tests/test_order.py::test_changes_state",
+        "tests/test_order.py::test_starts_clean"
+      ],
+      "outcome": "pass",
+      "elapsed_s": 2.843999999924563
+    },
+    {
+      "arm": "trigger",
+      "nodes": [
+        "tests/test_order.py::test_changes_state",
+        "tests/test_order.py::test_starts_clean"
+      ],
+      "outcome": "pass",
+      "elapsed_s": 1.609000000054948
+    },
+    {
+      "arm": "trigger",
+      "nodes": [
+        "tests/test_order.py::test_changes_state",
+        "tests/test_order.py::test_starts_clean"
+      ],
+      "outcome": "pass",
+      "elapsed_s": 1.422000000020489
+    },
+    {
+      "arm": "trigger",
+      "nodes": [
+        "tests/test_order.py::test_changes_state",
+        "tests/test_order.py::test_starts_clean"
+      ],
+      "outcome": "pass",
+      "elapsed_s": 1.452999999979511
+    },
+    {
+      "arm": "trigger",
+      "nodes": [
+        "tests/test_order.py::test_changes_state",
+        "tests/test_order.py::test_starts_clean"
+      ],
+      "outcome": "pass",
+      "elapsed_s": 1.327999999979511
+    },
+    {
+      "arm": "trigger",
+      "nodes": [
+        "tests/test_order.py::test_changes_state",
+        "tests/test_order.py::test_starts_clean"
+      ],
+      "outcome": "pass",
+      "elapsed_s": 1.2660000000614673
+    },
+    {
+      "arm": "trigger",
+      "nodes": [
+        "tests/test_order.py::test_changes_state",
+        "tests/test_order.py::test_starts_clean"
+      ],
+      "outcome": "pass",
+      "elapsed_s": 1.515999999945052
+    },
+    {
+      "arm": "trigger",
+      "nodes": [
+        "tests/test_order.py::test_changes_state",
+        "tests/test_order.py::test_starts_clean"
+      ],
+      "outcome": "pass",
+      "elapsed_s": 1.2959999999729916
+    },
+    {
+      "arm": "trigger",
+      "nodes": [
+        "tests/test_order.py::test_changes_state",
+        "tests/test_order.py::test_starts_clean"
+      ],
+      "outcome": "pass",
+      "elapsed_s": 1.2349999999860302
+    },
+    {
+      "arm": "trigger",
+      "nodes": [
+        "tests/test_order.py::test_changes_state",
+        "tests/test_order.py::test_starts_clean"
+      ],
+      "outcome": "pass",
+      "elapsed_s": 1.375
+    },
+    {
+      "arm": "trigger",
+      "nodes": [
+        "tests/test_order.py::test_changes_state",
+        "tests/test_order.py::test_starts_clean"
+      ],
+      "outcome": "pass",
+      "elapsed_s": 1.437000000034459
+    },
+    {
+      "arm": "trigger",
+      "nodes": [
+        "tests/test_order.py::test_changes_state",
+        "tests/test_order.py::test_starts_clean"
+      ],
+      "outcome": "pass",
+      "elapsed_s": 1.327999999979511
+    },
+    {
+      "arm": "trigger",
+      "nodes": [
+        "tests/test_order.py::test_changes_state",
+        "tests/test_order.py::test_starts_clean"
+      ],
+      "outcome": "pass",
+      "elapsed_s": 1.2820000000065193
+    },
+    {
+      "arm": "trigger",
+      "nodes": [
+        "tests/test_order.py::test_changes_state",
+        "tests/test_order.py::test_starts_clean"
+      ],
+      "outcome": "pass",
+      "elapsed_s": 1.2650000000139698
+    },
+    {
+      "arm": "trigger",
+      "nodes": [
+        "tests/test_order.py::test_changes_state",
+        "tests/test_order.py::test_starts_clean"
+      ],
+      "outcome": "pass",
+      "elapsed_s": 1.5160000000614673
+    },
+    {
+      "arm": "trigger",
+      "nodes": [
+        "tests/test_order.py::test_changes_state",
+        "tests/test_order.py::test_starts_clean"
+      ],
+      "outcome": "pass",
+      "elapsed_s": 1.4059999999590218
+    },
+    {
+      "arm": "control",
+      "nodes": [
+        "tests/test_order.py::test_starts_clean"
+      ],
+      "outcome": "pass",
+      "elapsed_s": 1.312999999965541
+    },
+    {
+      "arm": "control",
+      "nodes": [
+        "tests/test_order.py::test_starts_clean"
+      ],
+      "outcome": "pass",
+      "elapsed_s": 1.312000000034459
+    },
+    {
+      "arm": "control",
+      "nodes": [
+        "tests/test_order.py::test_starts_clean"
+      ],
+      "outcome": "pass",
+      "elapsed_s": 1.422000000020489
+    },
+    {
+      "arm": "control",
+      "nodes": [
+        "tests/test_order.py::test_starts_clean"
+      ],
+      "outcome": "pass",
+      "elapsed_s": 1.4689999999245629
+    },
+    {
+      "arm": "control",
+      "nodes": [
+        "tests/test_order.py::test_starts_clean"
+      ],
+      "outcome": "pass",
+      "elapsed_s": 1.4530000000959262
+    },
+    {
+      "arm": "control",
+      "nodes": [
+        "tests/test_order.py::test_starts_clean"
+      ],
+      "outcome": "pass",
+      "elapsed_s": 1.6719999999040738
+    },
+    {
+      "arm": "control",
+      "nodes": [
+        "tests/test_order.py::test_starts_clean"
+      ],
+      "outcome": "pass",
+      "elapsed_s": 1.4060000000754371
+    },
+    {
+      "arm": "control",
+      "nodes": [
+        "tests/test_order.py::test_starts_clean"
+      ],
+      "outcome": "pass",
+      "elapsed_s": 1.3589999999385327
+    },
+    {
+      "arm": "control",
+      "nodes": [
+        "tests/test_order.py::test_starts_clean"
+      ],
+      "outcome": "pass",
+      "elapsed_s": 1.3599999999860302
+    },
+    {
+      "arm": "control",
+      "nodes": [
+        "tests/test_order.py::test_starts_clean"
+      ],
+      "outcome": "pass",
+      "elapsed_s": 1.4530000000959262
+    },
+    {
+      "arm": "control",
+      "nodes": [
+        "tests/test_order.py::test_starts_clean"
+      ],
+      "outcome": "pass",
+      "elapsed_s": 1.7189999999245629
+    },
+    {
+      "arm": "control",
+      "nodes": [
+        "tests/test_order.py::test_starts_clean"
+      ],
+      "outcome": "pass",
+      "elapsed_s": 1.577999999979511
+    },
+    {
+      "arm": "control",
+      "nodes": [
+        "tests/test_order.py::test_starts_clean"
+      ],
+      "outcome": "pass",
+      "elapsed_s": 1.3440000000409782
+    },
+    {
+      "arm": "control",
+      "nodes": [
+        "tests/test_order.py::test_starts_clean"
+      ],
+      "outcome": "pass",
+      "elapsed_s": 1.375
+    },
+    {
+      "arm": "control",
+      "nodes": [
+        "tests/test_order.py::test_starts_clean"
+      ],
+      "outcome": "pass",
+      "elapsed_s": 1.25
+    },
+    {
+      "arm": "suite",
+      "nodes": [
+        "tests/test_order.py::test_changes_state",
+        "tests/test_order.py::test_starts_clean",
+        "tests/test_order.py::test_explicit_format"
+      ],
+      "outcome": "pass",
+      "elapsed_s": 1.2959999999729916
+    }
+  ],
+  "base_digest": "451eef082959f9e111cef99ceece4b62327965bf34cdaea2022afd1f997b6858",
+  "candidate_digest": "6e6e2f02f3953c4ac8f0c20830d0dbacf3291cab099068a7fe135e34d10e26dd",
+  "passed": true,
+  "elapsed_s": 78.51500000001397
+}

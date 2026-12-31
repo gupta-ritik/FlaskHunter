@@ -52,6 +52,19 @@ def api(endpoint: str, data: dict[str, Any] | None = None) -> Any:
     )
 
 
+def request_review(number: int) -> None:
+    endpoint = f"issues/{number}/comments"
+    page = 1
+    while True:
+        rows = api(f"{endpoint}?per_page=100&page={page}")
+        if any((row.get("body") or "").strip() == "@codex review" for row in rows):
+            return
+        if len(rows) < 100:
+            break
+        page += 1
+    api(endpoint, {"body": "@codex review"})
+
+
 def propose(path: Path, publish: bool = False) -> Path:
     report = json.loads(path.read_text(encoding="utf-8"))
     kind = decision(report)
@@ -125,6 +138,8 @@ def propose(path: Path, publish: bool = False) -> Path:
             raise ValueError("Branch moved")
         existing = api(f"pulls?state=all&head={owner}:{branch}")
         if existing:
+            if existing[0]["state"] == "open":
+                request_review(existing[0]["number"])
             return out
         base = api("git/commits/" + sha)["tree"]["sha"]
         tree = api(
@@ -155,6 +170,6 @@ def propose(path: Path, publish: bool = False) -> Path:
             ]:
                 raise ValueError("Existing branch differs")
         pr = api("pulls", proposal)
-        api(f"issues/{pr['number']}/comments", {"body": "@codex review"})
+        request_review(pr["number"])
         print(pr["html_url"])
     return out
