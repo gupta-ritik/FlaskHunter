@@ -1,7 +1,7 @@
 """Optional local hypothesis ranking on frozen synthetic evidence."""
 
 import json
-from http.client import HTTPConnection
+from http.client import HTTPConnection, HTTPException
 from pathlib import Path
 from time import monotonic
 from uuid import uuid4
@@ -66,10 +66,12 @@ def compare(path: Path, models: list[str]) -> list[Path]:
             started = monotonic()
             try:
                 cause = rank(model, case["evidence"])
-            except (ValueError, KeyError, TypeError, RuntimeError):
+            except (ValueError, KeyError, TypeError):
                 cause = "unknown"
             except TimeoutError:
                 cause = "timeout"
+            except (OSError, RuntimeError, HTTPException):
+                cause = "unavailable"
             rows.append(
                 {
                     "case": case["case"],
