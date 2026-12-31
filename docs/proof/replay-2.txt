@@ -1,0 +1,18 @@
+$ docker build -q -t flakehunter-replay:local sandbox
+sha256:1d38998d99a0522e91ef5d9ccc37f5d6823a7aa391c3eb955ac0e2ca49a62c5d
+$ flakehunter probe isolation
+$ flakehunter diagnose
+{
+  "pairs": [
+    [
+      1,
+      0
+    ],
+    [
+      1,
+      0
+    ]
+  ],
+  "cause": "order_dependence",
+  "elapsed_s": 3.469000000040978
+}
