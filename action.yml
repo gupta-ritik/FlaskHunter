@@ -1,0 +1,21 @@
+name: FlakeHunter history
+description: Read comparable local JUnit attempts without publishing or executing checkout tests
+inputs:
+  history:
+    description: Directory of attempt manifests and JUnit reports
+    required: true
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - shell: bash
+      env:
+        HISTORY_DIR: ${{ inputs.history }}
+      run: |
+        set -euo pipefail
+        runner_dir="$(mktemp -d "$RUNNER_TEMP/flakehunter.XXXXXXXX")"
+        python -m venv "$runner_dir"
+        "$runner_dir/bin/python" -m pip install "$GITHUB_ACTION_PATH"
+        "$runner_dir/bin/flakehunter" history "$HISTORY_DIR"
