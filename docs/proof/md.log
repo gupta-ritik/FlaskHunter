@@ -1,0 +1,76 @@
+Python 3.12.16
+pytest 8.4.2
+Control 1: tests/test_mdutils.py::TestMdUtils::test_create_md_file
+.                                                                        [100%]
+1 passed, 5 warnings in 0.02s
+Trigger 1: tests/test_fileutils/test_fileutils.py::TestMarkdownFile::test_create_file tests/test_mdutils.py::TestMdUtils::test_create_md_file
+.F                                                                       [100%]
+=================================== FAILURES ===================================
+_______________________ TestMdUtils.test_create_md_file ________________________
+
+self = <tests.test_mdutils.TestMdUtils testMethod=test_create_md_file>
+
+    def test_create_md_file(self):
+        md_file = MdUtils("Test_file")
+>       md_file.create_md_file()
+
+/tmp/project/tests/test_mdutils.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tmp/project/mdutils/mdutils.py:70: in create_md_file
+    md_file = MarkDownFile(self.file_name)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <mdutils.fileutils.fileutils.MarkDownFile object at 0x750f8038e060>
+name = 'Test_file'
+
+    def __init__(self, name=''):
+        """Creates a markdown file, if name is not empty.
+        :param str name: file name"""
+        if name:
+            self.file_name = name if name.endswith('.md') else name + '.md'
+>           self.file = open(self.file_name, 'w+', encoding='UTF-8')
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: 'Test_file.md'
+
+/tmp/project/mdutils/fileutils/fileutils.py:23: FileNotFoundError
+=========================== short test summary info ============================
+FAILED tests/test_mdutils.py::TestMdUtils::test_create_md_file - FileNotFound...
+1 failed, 1 passed, 5 warnings in 0.04s
+Control 2: tests/test_mdutils.py::TestMdUtils::test_create_md_file
+.                                                                        [100%]
+1 passed, 5 warnings in 0.02s
+Trigger 2: tests/test_fileutils/test_fileutils.py::TestMarkdownFile::test_create_file tests/test_mdutils.py::TestMdUtils::test_create_md_file
+.F                                                                       [100%]
+=================================== FAILURES ===================================
+_______________________ TestMdUtils.test_create_md_file ________________________
+
+self = <tests.test_mdutils.TestMdUtils testMethod=test_create_md_file>
+
+    def test_create_md_file(self):
+        md_file = MdUtils("Test_file")
+>       md_file.create_md_file()
+
+/tmp/project/tests/test_mdutils.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tmp/project/mdutils/mdutils.py:70: in create_md_file
+    md_file = MarkDownFile(self.file_name)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <mdutils.fileutils.fileutils.MarkDownFile object at 0x7420b29dab40>
+name = 'Test_file'
+
+    def __init__(self, name=''):
+        """Creates a markdown file, if name is not empty.
+        :param str name: file name"""
+        if name:
+            self.file_name = name if name.endswith('.md') else name + '.md'
+>           self.file = open(self.file_name, 'w+', encoding='UTF-8')
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: 'Test_file.md'
+
+/tmp/project/mdutils/fileutils/fileutils.py:23: FileNotFoundError
+=========================== short test summary info ============================
+FAILED tests/test_mdutils.py::TestMdUtils::test_create_md_file - FileNotFound...
+1 failed, 1 passed, 5 warnings in 0.05s

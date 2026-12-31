@@ -1,0 +1,918 @@
+{
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "--network=none",
+    "--read-only",
+    "--cap-drop=ALL",
+    "--security-opt=no-new-privileges",
+    "--pids-limit=64",
+    "--memory=256m",
+    "--cpus=1",
+    "--user=65534:65534",
+    "flakehunter-probe:local"
+  ],
+  "cases": [
+    {
+      "case": 0,
+      "cause": "order_dependence",
+      "elapsed_s": 8.846278031999987,
+      "evidence": {
+        "control": [
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "order_dependence": [
+          "dirty fixture",
+          "dirty fixture"
+        ],
+        "shared_state": [
+          "pass",
+          "pass"
+        ],
+        "timing": [
+          "pass",
+          "pass"
+        ],
+        "clock_timezone": [
+          "pass",
+          "pass"
+        ],
+        "randomness": [
+          "pass",
+          "pass"
+        ],
+        "network": [
+          "pass",
+          "pass"
+        ]
+      }
+    },
+    {
+      "case": 1,
+      "cause": "shared_state",
+      "elapsed_s": 8.92472583099999,
+      "evidence": {
+        "control": [
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "order_dependence": [
+          "pass",
+          "pass"
+        ],
+        "shared_state": [
+          "cache already populated",
+          "cache already populated"
+        ],
+        "timing": [
+          "pass",
+          "pass"
+        ],
+        "clock_timezone": [
+          "pass",
+          "pass"
+        ],
+        "randomness": [
+          "pass",
+          "pass"
+        ],
+        "network": [
+          "pass",
+          "pass"
+        ]
+      }
+    },
+    {
+      "case": 2,
+      "cause": "timing",
+      "elapsed_s": 8.85734901799998,
+      "evidence": {
+        "control": [
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "order_dependence": [
+          "pass",
+          "pass"
+        ],
+        "shared_state": [
+          "pass",
+          "pass"
+        ],
+        "timing": [
+          "deadline missed",
+          "deadline missed"
+        ],
+        "clock_timezone": [
+          "pass",
+          "pass"
+        ],
+        "randomness": [
+          "pass",
+          "pass"
+        ],
+        "network": [
+          "pass",
+          "pass"
+        ]
+      }
+    },
+    {
+      "case": 3,
+      "cause": "timing",
+      "elapsed_s": 8.623808325000027,
+      "evidence": {
+        "control": [
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "order_dependence": [
+          "pass",
+          "pass"
+        ],
+        "shared_state": [
+          "pass",
+          "pass"
+        ],
+        "timing": [
+          "deadline missed",
+          "deadline missed"
+        ],
+        "clock_timezone": [
+          "pass",
+          "pass"
+        ],
+        "randomness": [
+          "pass",
+          "pass"
+        ],
+        "network": [
+          "pass",
+          "pass"
+        ]
+      }
+    },
+    {
+      "case": 4,
+      "cause": "clock_timezone",
+      "elapsed_s": 8.82028280999998,
+      "evidence": {
+        "control": [
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "order_dependence": [
+          "pass",
+          "pass"
+        ],
+        "shared_state": [
+          "pass",
+          "pass"
+        ],
+        "timing": [
+          "pass",
+          "pass"
+        ],
+        "clock_timezone": [
+          "rollover",
+          "rollover"
+        ],
+        "randomness": [
+          "pass",
+          "pass"
+        ],
+        "network": [
+          "pass",
+          "pass"
+        ]
+      }
+    },
+    {
+      "case": 5,
+      "cause": "clock_timezone",
+      "elapsed_s": 9.160767877000012,
+      "evidence": {
+        "control": [
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "order_dependence": [
+          "pass",
+          "pass"
+        ],
+        "shared_state": [
+          "pass",
+          "pass"
+        ],
+        "timing": [
+          "pass",
+          "pass"
+        ],
+        "clock_timezone": [
+          "rollover",
+          "rollover"
+        ],
+        "randomness": [
+          "pass",
+          "pass"
+        ],
+        "network": [
+          "pass",
+          "pass"
+        ]
+      }
+    },
+    {
+      "case": 6,
+      "cause": "randomness",
+      "elapsed_s": 8.696933280999986,
+      "evidence": {
+        "control": [
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "order_dependence": [
+          "pass",
+          "pass"
+        ],
+        "shared_state": [
+          "pass",
+          "pass"
+        ],
+        "timing": [
+          "pass",
+          "pass"
+        ],
+        "clock_timezone": [
+          "pass",
+          "pass"
+        ],
+        "randomness": [
+          "invalid sample",
+          "invalid sample"
+        ],
+        "network": [
+          "pass",
+          "pass"
+        ]
+      }
+    },
+    {
+      "case": 7,
+      "cause": "randomness",
+      "elapsed_s": 8.80529657400001,
+      "evidence": {
+        "control": [
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "order_dependence": [
+          "pass",
+          "pass"
+        ],
+        "shared_state": [
+          "pass",
+          "pass"
+        ],
+        "timing": [
+          "pass",
+          "pass"
+        ],
+        "clock_timezone": [
+          "pass",
+          "pass"
+        ],
+        "randomness": [
+          "invalid sample",
+          "invalid sample"
+        ],
+        "network": [
+          "pass",
+          "pass"
+        ]
+      }
+    },
+    {
+      "case": 8,
+      "cause": "network",
+      "elapsed_s": 9.157277555000007,
+      "evidence": {
+        "control": [
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "order_dependence": [
+          "pass",
+          "pass"
+        ],
+        "shared_state": [
+          "pass",
+          "pass"
+        ],
+        "timing": [
+          "pass",
+          "pass"
+        ],
+        "clock_timezone": [
+          "pass",
+          "pass"
+        ],
+        "randomness": [
+          "pass",
+          "pass"
+        ],
+        "network": [
+          "service unavailable",
+          "service unavailable"
+        ]
+      }
+    },
+    {
+      "case": 9,
+      "cause": "network",
+      "elapsed_s": 8.977458066999986,
+      "evidence": {
+        "control": [
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "order_dependence": [
+          "pass",
+          "pass"
+        ],
+        "shared_state": [
+          "pass",
+          "pass"
+        ],
+        "timing": [
+          "pass",
+          "pass"
+        ],
+        "clock_timezone": [
+          "pass",
+          "pass"
+        ],
+        "randomness": [
+          "pass",
+          "pass"
+        ],
+        "network": [
+          "service unavailable",
+          "service unavailable"
+        ]
+      }
+    },
+    {
+      "case": 10,
+      "cause": "unknown",
+      "elapsed_s": 8.679312303000017,
+      "evidence": {
+        "control": [
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "order_dependence": [
+          "pass",
+          "pass"
+        ],
+        "shared_state": [
+          "pass",
+          "pass"
+        ],
+        "timing": [
+          "pass",
+          "pass"
+        ],
+        "clock_timezone": [
+          "pass",
+          "pass"
+        ],
+        "randomness": [
+          "pass",
+          "pass"
+        ],
+        "network": [
+          "pass",
+          "pass"
+        ]
+      }
+    },
+    {
+      "case": 11,
+      "cause": "unknown",
+      "elapsed_s": 9.06267405799997,
+      "evidence": {
+        "control": [
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "order_dependence": [
+          "pass",
+          "pass"
+        ],
+        "shared_state": [
+          "pass",
+          "pass"
+        ],
+        "timing": [
+          "pass",
+          "pass"
+        ],
+        "clock_timezone": [
+          "pass",
+          "pass"
+        ],
+        "randomness": [
+          "pass",
+          "pass"
+        ],
+        "network": [
+          "pass",
+          "pass"
+        ]
+      }
+    },
+    {
+      "case": 12,
+      "cause": "unknown",
+      "elapsed_s": 9.425115613999992,
+      "evidence": {
+        "control": [
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "order_dependence": [
+          "pass",
+          "pass"
+        ],
+        "shared_state": [
+          "pass",
+          "pass"
+        ],
+        "timing": [
+          "pass",
+          "pass"
+        ],
+        "clock_timezone": [
+          "pass",
+          "pass"
+        ],
+        "randomness": [
+          "pass",
+          "pass"
+        ],
+        "network": [
+          "pass",
+          "pass"
+        ]
+      }
+    },
+    {
+      "case": 13,
+      "cause": "unknown",
+      "elapsed_s": 9.1168210620001,
+      "evidence": {
+        "control": [
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "order_dependence": [
+          "pass",
+          "pass"
+        ],
+        "shared_state": [
+          "pass",
+          "pass"
+        ],
+        "timing": [
+          "pass",
+          "pass"
+        ],
+        "clock_timezone": [
+          "pass",
+          "pass"
+        ],
+        "randomness": [
+          "pass",
+          "pass"
+        ],
+        "network": [
+          "pass",
+          "pass"
+        ]
+      }
+    },
+    {
+      "case": 14,
+      "cause": "unknown",
+      "elapsed_s": 8.775147561999916,
+      "evidence": {
+        "control": [
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "order_dependence": [
+          "pass",
+          "pass"
+        ],
+        "shared_state": [
+          "pass",
+          "pass"
+        ],
+        "timing": [
+          "pass",
+          "pass"
+        ],
+        "clock_timezone": [
+          "pass",
+          "pass"
+        ],
+        "randomness": [
+          "pass",
+          "pass"
+        ],
+        "network": [
+          "pass",
+          "pass"
+        ]
+      }
+    },
+    {
+      "case": 15,
+      "cause": "unknown",
+      "elapsed_s": 8.856079980000004,
+      "evidence": {
+        "control": [
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "order_dependence": [
+          "pass",
+          "pass"
+        ],
+        "shared_state": [
+          "pass",
+          "pass"
+        ],
+        "timing": [
+          "pass",
+          "pass"
+        ],
+        "clock_timezone": [
+          "pass",
+          "pass"
+        ],
+        "randomness": [
+          "pass",
+          "pass"
+        ],
+        "network": [
+          "pass",
+          "pass"
+        ]
+      }
+    },
+    {
+      "case": 16,
+      "cause": "unknown",
+      "elapsed_s": 8.95341105,
+      "evidence": {
+        "control": [
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "order_dependence": [
+          "pass",
+          "pass"
+        ],
+        "shared_state": [
+          "pass",
+          "pass"
+        ],
+        "timing": [
+          "pass",
+          "pass"
+        ],
+        "clock_timezone": [
+          "pass",
+          "pass"
+        ],
+        "randomness": [
+          "pass",
+          "pass"
+        ],
+        "network": [
+          "pass",
+          "pass"
+        ]
+      }
+    },
+    {
+      "case": 17,
+      "cause": "unknown",
+      "elapsed_s": 8.890107013000033,
+      "evidence": {
+        "control": [
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "order_dependence": [
+          "pass",
+          "pass"
+        ],
+        "shared_state": [
+          "pass",
+          "pass"
+        ],
+        "timing": [
+          "pass",
+          "pass"
+        ],
+        "clock_timezone": [
+          "pass",
+          "pass"
+        ],
+        "randomness": [
+          "pass",
+          "pass"
+        ],
+        "network": [
+          "pass",
+          "pass"
+        ]
+      }
+    },
+    {
+      "case": 18,
+      "cause": "unknown",
+      "elapsed_s": 9.359030786000062,
+      "evidence": {
+        "control": [
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "order_dependence": [
+          "pass",
+          "pass"
+        ],
+        "shared_state": [
+          "pass",
+          "pass"
+        ],
+        "timing": [
+          "pass",
+          "pass"
+        ],
+        "clock_timezone": [
+          "pass",
+          "pass"
+        ],
+        "randomness": [
+          "pass",
+          "pass"
+        ],
+        "network": [
+          "pass",
+          "pass"
+        ]
+      }
+    },
+    {
+      "case": 19,
+      "cause": "unknown",
+      "elapsed_s": 8.982367039999986,
+      "evidence": {
+        "control": [
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "order_dependence": [
+          "pass",
+          "pass"
+        ],
+        "shared_state": [
+          "pass",
+          "pass"
+        ],
+        "timing": [
+          "pass",
+          "pass"
+        ],
+        "clock_timezone": [
+          "pass",
+          "pass"
+        ],
+        "randomness": [
+          "pass",
+          "pass"
+        ],
+        "network": [
+          "pass",
+          "pass"
+        ]
+      }
+    }
+  ]
+}
