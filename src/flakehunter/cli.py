@@ -139,3 +139,13 @@ def score(predictions: Path) -> None:
     typer.echo(
         json.dumps(evaluate(predictions, Path("benchmark/labels.json")), indent=2)
     )
+
+
+@app.command()
+def probe(arm: str) -> None:
+    """Run the isolated control, trigger or isolation check."""
+    from flakehunter.sandbox import run_probe
+
+    if arm not in ("control", "trigger", "isolation"):
+        raise typer.BadParameter("Expected control, trigger or isolation")
+    raise typer.Exit(run_probe(arm))
