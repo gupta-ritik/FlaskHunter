@@ -161,3 +161,5 @@
 2027-01-01 - #8 - compare two local Ollama rankings on frozen evidence. Run flakehunter compare FILE MODEL_A MODEL_B with Ollama on loopback. Offline ranking tests include timeout and invalid responses. Template selection is advisory. Only Intel graphics detected, no RTX measurements or live model comparison. Checks: Ruff clean, mypy 19 clean, 28 tests passed. See branch feat/local-model.
 
 2027-01-01 - #10 - verify cleanup with real isolated pytest trials. Build the replay image then run flakehunter verify. The demo recorded two matched failures and two controls then 35 plus 15 passes and the suite in 68.391 seconds. The unchanged candidate failed its first trigger. Initial whitespace parsing and temporary pytest discovery failures were fixed. Checks: Ruff passed, mypy 21 clean, pytest 31 passed.
+
+2027-01-01 - #11 - prepare opt-in verified demo draft delivery. Run flakehunter propose REPORT locally immediately after verification on the same commit. Both dry runs succeeded. Configure FLAKEHUNTER_DRAFT_TOKEN for the main-only dispatch step. Live write and deduplication on GitHub remain unverified. Checks: Ruff clean, mypy 23 clean, pytest 38 passed.
